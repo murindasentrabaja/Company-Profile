@@ -1623,6 +1623,159 @@ html[lang="ja"] .sp-h .w{padding:.08em 0 .2em;margin:-.08em 0 -.2em}
 .sh-q{width:13.5rem;height:13.5rem;margin:0 auto .7rem;padding:.65rem;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(31,59,112,.15),0 10px 26px rgba(22,44,92,.14);display:grid;place-items:center}
 .sh-q img,.sh-q canvas{width:100%!important;height:100%!important;display:block}
 .sh-h{margin:0;font-size:.85rem;color:#4a5d85}
+
+/* =====================================================================
+   EFEK GLASSY DASHBOARD (acuan video) — warna tetap, hanya efek yang ditambah
+   1) dissolve blur ke tajam saat muncul   2) kaca blur di atas foto (kartu MSB ERP System)
+   3) transisi slide dissolve + elemen muncul berurutan   4) hitung naik, grafik tabung / garis / donat / gauge
+   5) rail ikon dengan tooltip   6) kabut kaca singkat saat pindah bagian lewat menu
+   Foto latar kartu ERP: ganti satu baris --ex-foto di bawah bila ingin foto lain.
+   ===================================================================== */
+
+/* ---- 1. Dissolve blur -> tajam (scroll dan beranda) ---- */
+.js:not(.rm) .rv{filter:blur(16px);transition:opacity 1s var(--e) var(--d,0s),translate 1s var(--e) var(--d,0s),scale 1s var(--e) var(--d,0s),filter 1.1s var(--e) var(--d,0s)}
+.js:not(.rm) .rv.on{filter:none}
+.js:not(.rm) .hr{filter:blur(14px)}
+.js:not(.rm) .hcol{filter:blur(18px)}
+.js.ready:not(.rm) .hr,.js.ready:not(.rm) .hcol{filter:none;transition-property:opacity,translate,scale,filter;transition-duration:1s,1.1s,1.2s,1.2s;transition-timing-function:var(--e);transition-delay:calc(var(--d,0s) + .5s)}
+@media print{.rv,.hr,.hcol{filter:none!important}}
+
+/* ---- 2. Kartu MSB ERP System: kaca blur di atas foto buram ---- */
+.erpx{--ex-foto:var(--a-workshop);isolation:isolate}
+.erpx::before{content:"";position:absolute;inset:-6%;z-index:-1;pointer-events:none;
+  background:radial-gradient(46% 52% at 50% 44%,rgba(72,122,232,.34),transparent 70%),
+    linear-gradient(160deg,rgba(7,19,52,.76),rgba(15,42,98,.64) 55%,rgba(9,24,64,.8)),
+    var(--ex-foto) center/cover no-repeat;
+  filter:blur(5px) saturate(1.1);animation:exbg 26s ease-in-out infinite alternate}
+@keyframes exbg{to{transform:scale(1.1) translate3d(-1.5%,1%,0)}}
+
+.kc,.exc{position:relative;overflow:hidden;
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 60%,rgba(255,255,255,.1))!important;
+  border:1px solid rgba(255,255,255,.26)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06),0 14px 30px rgba(3,10,34,.38)!important}
+.exc{border-radius:14px}
+/* sorotan mengikuti kursor di tiap kartu */
+.kc::after,.exc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(170px circle at var(--ex-x,50%) var(--ex-y,-60%),rgba(255,255,255,.24),transparent 65%);opacity:0;transition:opacity .35s}
+.kc:hover::after,.exc:hover::after{opacity:1}
+
+/* ---- 3. Transisi slide: dissolve + elemen muncul berurutan ---- */
+.ex-sl{translate:0 0;scale:.985;filter:blur(14px);transition:opacity .8s var(--e),filter .9s var(--e),scale .9s var(--e)}
+.ex-sl.on{translate:none;scale:1;filter:none}
+.ex-sl:not(.ex-hub) .exh,.ex-sl:not(.ex-hub) .kc,.ex-sl:not(.ex-hub) .exc,.ex-sl:not(.ex-hub) .exb li{opacity:0;filter:blur(10px);translate:0 14px;
+  transition:opacity .7s var(--e),filter .8s var(--e),translate .8s var(--e)}
+.ex-sl.on .exh,.ex-sl.on .kc,.ex-sl.on .exc,.ex-sl.on .exb li{opacity:1;filter:none;translate:none;transition-delay:calc(var(--i,0)*.09s + .12s)}
+.ex-sl .exh{--i:0}
+.ex-sl .kc:nth-child(1){--i:1}.ex-sl .kc:nth-child(2){--i:2}.ex-sl .kc:nth-child(3){--i:3}
+.ex-sl .exc{--i:4}
+.ex-sl .exb li:nth-child(1){--i:5}.ex-sl .exb li:nth-child(2){--i:6}.ex-sl .exb li:nth-child(3){--i:7}
+.ex-sl .exb li:nth-child(4){--i:8}.ex-sl .exb li:nth-child(5){--i:9}
+
+/* ---- 4. Grafik ---- */
+.exc .tw,.exc .lw,.exc .dw,.exc .gw{flex:1;min-height:0}
+/* tabung kaca, satu tabung menyala dengan balon nilai */
+.tw{display:flex;gap:6%;align-items:stretch;padding-top:1.35rem}
+.xtb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.25rem;cursor:default}
+.xtc{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.xtb small{font-size:.6rem;color:#9db4e0;font-variant-numeric:tabular-nums}
+.xtb i{position:relative;display:block;width:62%;max-width:19px;height:0;border-radius:99px;
+  background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.6) 48%,rgba(255,255,255,.14));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);
+  transition:height 1.2s var(--e) calc(var(--k)*.07s + .35s),background .6s,box-shadow .6s}
+.ex-sl.on .xtb i{height:var(--h)}
+.xtb.hi i{background:linear-gradient(90deg,#c27300,#ffcb62 48%,#d58406);box-shadow:0 0 16px rgba(242,163,15,.7),inset 0 0 0 1px rgba(255,255,255,.35)}
+.xtb i b{position:absolute;left:50%;bottom:calc(100% + 7px);translate:-50% 6px;padding:.22rem .48rem;border-radius:7px;
+  font:700 .62rem/1 var(--body);color:#10224a;background:#fff;white-space:nowrap;opacity:0;pointer-events:none;
+  box-shadow:0 6px 14px rgba(3,10,34,.35);transition:opacity .35s,translate .4s var(--e)}
+.xtb.hi i b{opacity:1;translate:-50% 0}
+/* garis ganda dengan titik menyala */
+.lw{position:relative}
+.lw svg{position:absolute!important;inset:0;width:100%;height:100%}
+.lw .xdt{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 2px var(--c,#8cc2ff),0 0 12px var(--c,#8cc2ff);opacity:0;scale:.3;
+  transition:opacity .5s calc(var(--k)*.22s + .9s),scale .5s var(--e) calc(var(--k)*.22s + .9s)}
+.ex-sl.on .lw .xdt{opacity:1;scale:1}
+/* donat yang terisi berurutan */
+.dw{position:relative;display:grid;place-items:center}
+.dw svg{position:absolute!important;inset:0;width:100%;height:100%}
+.dtk{fill:none;stroke:rgba(255,255,255,.12);stroke-width:11}
+.dsg{fill:none;stroke-width:11;stroke-linecap:butt;stroke-dasharray:0 100;stroke-dashoffset:var(--o);
+  transform:rotate(-90deg);transform-box:fill-box;transform-origin:center;
+  transition:stroke-dasharray 1.1s var(--e) calc(var(--k)*.16s + .35s)}
+.ex-sl.on .dsg{stroke-dasharray:var(--l) 100}
+.dc{position:relative;z-index:1;display:grid;justify-items:center;text-align:center;line-height:1}
+.dc b{font:700 clamp(1.4rem,2.2vw,2.1rem)/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
+.dc small{margin-top:.25rem;font-size:.6rem;color:#bfd0ef}
+/* gauge setengah lingkaran dengan titik penunjuk */
+.gw{display:flex;align-items:center;justify-content:center}
+.gi{position:relative;width:100%;max-width:360px}
+.gi svg{display:block;width:100%;height:auto}
+.gtk,.gvl{fill:none;stroke-width:9;stroke-linecap:round}
+.gtk{stroke:rgba(255,255,255,.13)}
+.gvl{stroke:#2fd08a;stroke-dasharray:0 100;transition:stroke-dasharray 1.5s var(--e) .4s;filter:drop-shadow(0 0 5px rgba(47,208,138,.55))}
+.ex-sl.on .gvl{stroke-dasharray:var(--v) 100}
+.gdt{transform-box:view-box;transform-origin:60px 60px;transform:rotate(0deg);transition:transform 1.5s var(--e) .4s}
+.ex-sl.on .gdt{transform:rotate(calc(var(--v)*1.8deg))}
+.gdt circle{fill:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.9))}
+.gc{position:absolute;left:0;right:0;bottom:0;z-index:1;display:grid;justify-items:center;padding-bottom:3%;line-height:1}
+.gc p{display:flex;align-items:baseline;gap:.1rem;margin:0}
+.gc b{font:700 clamp(1.5rem,2.4vw,2.3rem)/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
+.gc span{font-size:.8rem;color:#bfd0ef}
+.gc small{margin-top:.2rem;font-size:.6rem;color:#bfd0ef}
+
+/* ---- 5. Rail ikon + tooltip ---- */
+.ex-rail{position:absolute;z-index:4;left:.5rem;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:.25rem;padding:.3rem;border-radius:16px;
+  background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.26);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 28px rgba(3,10,34,.4)}
+.ex-rail button{position:relative;display:grid;place-items:center;width:1.9rem;height:1.9rem;padding:0;border:0;border-radius:11px;
+  background:transparent;cursor:pointer;transition:background .3s,scale .3s var(--e),box-shadow .3s}
+.ex-rail svg{width:1rem;height:1rem;fill:none;stroke:#cfe0ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.ex-rail button:hover{background:rgba(255,255,255,.14);scale:1.08}
+.ex-rail button.on{background:linear-gradient(145deg,#ffd27a,#f2a30f);box-shadow:0 6px 16px rgba(242,163,15,.5)}
+.ex-rail button.on svg{stroke:#10224a}
+.ex-rail button::after{content:attr(data-label);position:absolute;left:calc(100% + .6rem);top:50%;translate:-6px -50%;white-space:nowrap;
+  font:600 .68rem/1 var(--body);padding:.42rem .65rem;border-radius:99px;color:#fff;background:rgba(7,19,52,.92);
+  border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 18px rgba(3,10,34,.4);opacity:0;pointer-events:none;
+  transition:opacity .25s,translate .3s var(--e)}
+.ex-rail button:hover::after,.ex-rail button:focus-visible::after,.ex-rail button.ex-tip::after{opacity:1;translate:0 -50%}
+.ex-sl:not(.ex-hub){padding-left:3.3rem}
+.ex-hub svg{inset:0 0 0 3rem;width:calc(100% - 3rem)}
+@media(min-width:701px){.kc .dl{font-size:.58rem;padding:.18rem .38rem}.kc small{max-width:calc(100% - 2.2rem);font-size:.66rem;line-height:1.15}}
+@media(min-width:701px){.ex-dots{display:none}}
+@media(max-width:700px){
+  .ex-rail{display:none}
+  .ex-sl:not(.ex-hub){padding-left:1.1rem}
+  .ex-hub svg{inset:0;width:100%}
+}
+
+/* ---- 6. Kabut kaca singkat saat pindah bagian lewat menu ---- */
+.vl{position:fixed;inset:0;z-index:110;pointer-events:none;visibility:hidden;opacity:0;background:rgba(244,247,253,.26);
+  -webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);transition:opacity .3s ease,visibility 0s .3s}
+.vl.on{visibility:visible;opacity:1;transition:opacity .28s ease}
+
+/* gerak dikurangi */
+.rm .ex-sl,.rm .ex-sl *{transition-duration:.01s!important;transition-delay:0s!important}
+.rm .erpx::before{animation:none}
+
+/* ===== V2 mirip video: foto jernih di belakang kaca, slide lama keluar dulu, foto sempat tampak, lalu isi baru masuk berurutan (warna tetap) ===== */
+.erpx::before{filter:none;background:radial-gradient(46% 52% at 50% 44%,rgba(72,122,232,.22),transparent 70%),linear-gradient(160deg,rgba(7,19,52,.5),rgba(15,42,98,.34) 55%,rgba(9,24,64,.54)),var(--ex-foto) center/cover no-repeat}
+.kc,.exc,.ex-rail{-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%)}
+.kc,.exc{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 60%,rgba(255,255,255,.08)),rgba(10,28,72,.34)!important}
+.ex-sl{scale:1.02;transition:opacity .4s var(--e),filter .45s var(--e),scale .45s var(--e)}
+.ex-sl.on{scale:1;transition:opacity .7s var(--e) .5s,filter .8s var(--e) .5s,scale .9s var(--e) .5s}
+.ex-sl:not(.ex-hub) :is(.exh,.kc,.exc,.exb li){scale:.96}
+.ex-sl:not(.ex-hub):not(.on) :is(.exh,.kc,.exc,.exb li){transition:opacity .3s,filter .35s,translate .35s,scale .35s}
+.ex-sl.on :is(.exh,.kc,.exc,.exb li){scale:1;transition:opacity .8s var(--e) calc(var(--i,0)*.1s + .62s),filter .9s var(--e) calc(var(--i,0)*.1s + .62s),translate .9s var(--e) calc(var(--i,0)*.1s + .62s),scale .9s var(--e) calc(var(--i,0)*.1s + .62s)}
+.xtb i{transition:height 1.2s var(--e) calc(var(--k)*.07s + 1s),background .6s,box-shadow .6s}
+.exc .ln{transition:stroke-dashoffset 1.6s var(--e) 1s}
+.exc .ar{transition:opacity 1.2s 1.5s}
+.lw .xdt{transition:opacity .5s calc(var(--k)*.22s + 1.5s),scale .5s var(--e) calc(var(--k)*.22s + 1.5s)}
+.dsg{transition:stroke-dasharray 1.1s var(--e) calc(var(--k)*.16s + .95s)}
+.gvl{transition:stroke-dasharray 1.5s var(--e) 1s}
+.gdt{transition:transform 1.5s var(--e) 1s}
+.exb u{transition:width 1.2s var(--e) .9s}
 </style></head>
 <body>
 
@@ -2156,7 +2309,7 @@ $('#yr').textContent=new Date().getFullYear();
 /* panel saling menimpa: tiap panel menempel di dasar layar lalu ditimpa panel berikutnya */
 function lay(){stk=false;stack.classList.remove('stk');panels.forEach(p=>{p.style.top=''})}
 const nat=p=>{let y=stack.getBoundingClientRect().top+scrollY;for(const q of panels){if(q===p)break;y+=q.offsetHeight}return y};
-function go(id){const t=D.getElementById(id);if(!t)return;if(id==='beranda')return scrollTo({top:0,behavior:RM?'auto':'smooth'});
+function go(id){window.__veil&&window.__veil();const t=D.getElementById(id);if(!t)return;if(id==='beranda')return scrollTo({top:0,behavior:RM?'auto':'smooth'});
   if(t.classList.contains('svc'))act(t);
   const p=t.closest('.panel'),y=nat(p)+(t===p?0:t.getBoundingClientRect().top-p.getBoundingClientRect().top)-(t===p?0:96);
   scrollTo({top:y,behavior:RM?'auto':'smooth'})}
@@ -2320,23 +2473,53 @@ addEventListener('scroll',on,{passive:true});
 addEventListener('resize',()=>{lay();scale();thumbs();on()});
 lay();thumbs();upd();
 addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.glass');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
-/* slideshow MSB ERP System (real-time) */
-{const IC=['i-monitor','i-hub','i-clock'],CL=['#2f6fe0','#e8940c','#1fb98a'],
+/* urutan muncul berjenjang untuk elemen .rv bersaudara (yang belum punya jeda sendiri) */
+{const seen=new Set();$$('.rv').forEach(e=>{const p=e.parentElement;if(!p||seen.has(p))return;seen.add(p);let k=0;[...p.children].forEach(ch=>{if(!ch.classList.contains('rv'))return;if(!ch.style.getPropertyValue('--d')&&k<8)ch.style.setProperty('--d',(k*.08).toFixed(2)+'s');k++})})}
+/* kabut kaca singkat saat pindah bagian lewat menu (dipanggil dari go()) */
+{const v=D.createElement('div');v.className='vl';v.setAttribute('aria-hidden','true');B.appendChild(v);let t1;window.__veil=()=>{if(RM)return;clearTimeout(t1);v.classList.add('on');t1=setTimeout(()=>v.classList.remove('on'),780)}}
+/* slideshow MSB ERP System (real-time) — dashboard kaca: transisi dissolve, hitung naik, grafik tabung / garis / donat / gauge */
+{const IC=['i-monitor','i-hub','i-clock'],CL=['#2f6fe0','#e8940c','#1fb98a'],DC=['#2f6fe0','#e8940c','#1fb98a','#8cc2ff'],
+RL=[['i-hub','Integrasi data'],['i-factory','Dashboard produksi'],['i-doc','Persetujuan digital'],['i-target','Pelacakan produksi'],['i-shield','Mutu dan pengiriman']],
 sr=(s,n)=>Array.from({length:n},(_,i)=>.28+.5*(i/(n-1))+.16*Math.sin(i*1.7+s*2.3)+.06*Math.cos(i*3.1+s)),
 PT=(a,w,h,p)=>a.map((v,i)=>[p+i*(w-2*p)/(a.length-1),h-p-Math.min(1,Math.max(0,v))*(h-2*p)]),
 DD=Q=>Q.reduce((d,p,i)=>i?d+`Q${Q[i-1][0]} ${Q[i-1][1]} ${(Q[i-1][0]+p[0])/2} ${(Q[i-1][1]+p[1])/2}`:`M${p[0]} ${p[1]}`,'')+`L${Q[Q.length-1][0]} ${Q[Q.length-1][1]}`,
+MP=(Q,j)=>[(Q[j][0]+Q[j+1][0])/2,(Q[j][1]+Q[j+1][1])/2],
 EX=[['Dashboard produksi','Output dan progres per tahap kerja',[['Output hari ini',128,' unit','▲ 8%'],['Dalam proses',46,' PO','▲ 3'],['Tepat waktu',94,'%','▲ 2%']],[['Pemotongan',82],['Pemesinan',64],['Perakitan',71],['Pengelasan',58],['Pengecatan',90]],'Output per jam'],
 ['Persetujuan digital','Alur Diketahui, Disetujui, Diterima',[['Menunggu',7,' dokumen','▼ 2'],['Disetujui',38,' hari ini','▲ 12%'],['Rata-rata',12,' menit','▼ 3 mnt']],[['Diketahui',96],['Disetujui',81],['Diterima',67]],'Dokumen disetujui per jam'],
-['Pelacakan produksi','Posisi PO di setiap tahap',[['PO aktif',23,'','▲ 2'],['Tahap selesai',312,'','▲ 9%'],['Terlambat',2,'','▼ 1']],[['Counterweight',74],['Bucket excavator',58],['Built-up',86],['Vessel dump truck',45]],'Tahap selesai per hari'],
-['Mutu dan pengiriman','Hasil inspeksi dan surat jalan',[['Inspeksi lolos',98,'%','▲ 1%'],['Surat jalan',17,' terbit','▲ 4'],['Dalam kirim',9,' truk','▲ 2']],[['UT / NDT',99],['Pengelasan',97],['Tebal cat',98],['Pengiriman',88]],'Inspeksi lolos per hari']],
-cht=(s,i)=>{const q=PT(sr(s,12),300,120,10),d=DD(q);return `<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="exg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb0ff" stop-opacity=".45"/><stop offset="1" stop-color="#6fb0ff" stop-opacity="0"/></linearGradient></defs>${[30,60,90].map(y=>`<path d="M0 ${y}H300" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 5"/>`).join('')}<path class="ar" d="${d}L${q[q.length-1][0]} 120L${q[0][0]} 120Z" fill="url(#exg${i})"/><path class="ln" pathLength="1" d="${d}" fill="none" stroke="#8cc2ff" stroke-width="2.2" stroke-linecap="round"/></svg>`},
-tp=(x,i)=>`<div class="ex-sl"><div class="exh"><h4>${x[0]}</h4><small>${x[1]}</small></div><div class="exk">${x[2].map((k,j)=>`<div class="kc" style="--c:${CL[j]}"><i class="ki"><svg viewBox="0 0 24 24"><use href="#${IC[j]}"/></svg></i><small>${k[0]}</small><p><b data-v="${k[1]}">${k[1]}</b><span>${k[2]}</span></p><em class="dl">${k[3]}</em><svg class="sp" viewBox="0 0 80 28" preserveAspectRatio="none" aria-hidden="true"><path d="${DD(PT(sr(i*3+j+1,8),80,28,3))}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"/></svg></div>`).join('')}</div><div class="exm"><div class="exc"><small>${x[4]}</small>${cht(i+1,i)}</div><ul class="exb">${x[3].map(b=>`<li><span>${b[0]}</span><i><u style="--w:${b[1]}%" data-p="${b[1]}"></u></i><em>${b[1]}%</em></li>`).join('')}</ul></div></div>`,r=$('#erpx');
-if(r){r.insertAdjacentHTML('beforeend',EX.map(tp).join('')+'<div class="ex-dots">'+[0,...EX].map((_,i)=>`<button type="button" aria-label="Slide ${i+1}"></button>`).join('')+'</div>');
-const sl=$$('.ex-sl',r),dt=$$('.ex-dots button',r);let c=0,tm;
-const show=i=>{c=(i+sl.length)%sl.length;sl.forEach((e,j)=>e.classList.toggle('on',j===c));dt.forEach((d,j)=>d.classList.toggle('on',j===c))},loop=()=>{clearInterval(tm);if(!RM)tm=setInterval(()=>show(c+1),4800)};
-dt.forEach((d,i)=>d.onclick=()=>{show(i);loop()});show(0);loop();
+['Pelacakan produksi','Posisi PO di setiap tahap',[['PO aktif',23,'','▲ 2'],['Tahap selesai',312,'','▲ 9%'],['Terlambat',2,'','▼ 1']],[['Counterweight',74],['Bucket excavator',58],['Built-up',86],['Vessel dump truck',45]],'Sebaran PO per produk'],
+['Mutu dan pengiriman','Hasil inspeksi dan surat jalan',[['Inspeksi lolos',98,'%','▲ 1%'],['Surat jalan',17,' terbit','▲ 4'],['Dalam kirim',9,' truk','▲ 2']],[['UT / NDT',99],['Pengelasan',97],['Tebal cat',98],['Pengiriman',88]],'Tingkat kelulusan inspeksi']],
+/* grafik 1: tabung kaca, satu tabung menyala dengan balon nilai */
+tube=(x,i)=>{const a=sr(i*2+1,8).map(v=>Math.min(1,Math.max(.05,v))),m=a.indexOf(Math.max(...a));return `<div class="tw">${a.map((v,k)=>`<div class="xtb${k===m?' hi':''}"><div class="xtc"><i style="--h:${Math.round(30+v*66)}%;--k:${k}"><b>${Math.round(6+v*18)}</b></i></div><small>${String(8+k).padStart(2,'0')}</small></div>`).join('')}</div>`},
+/* grafik 2: dua garis dengan titik menyala */
+lines=(x,i)=>{const A=PT(sr(i*2+2,12),300,120,10),B2=PT(sr(i*2+5,12).map(v=>v*.8),300,120,10),dA=DD(A),dB=DD(B2),
+pt=(P,j,c,k)=>{const q=j<0?P[P.length-1]:MP(P,j);return `<i class="xdt" style="left:${(q[0]/3).toFixed(2)}%;top:${(q[1]/1.2).toFixed(2)}%;--c:${c};--k:${k}"></i>`};
+return `<div class="lw"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="exg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb0ff" stop-opacity=".42"/><stop offset="1" stop-color="#6fb0ff" stop-opacity="0"/></linearGradient></defs>${[30,60,90].map(y=>`<path d="M0 ${y}H300" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 5"/>`).join('')}<path class="ar" d="${dA}L${A[A.length-1][0]} 120L${A[0][0]} 120Z" fill="url(#exg${i})"/><path class="ln" pathLength="1" d="${dB}" fill="none" stroke="#f2a30f" stroke-width="2" stroke-linecap="round"/><path class="ln" pathLength="1" d="${dA}" fill="none" stroke="#8cc2ff" stroke-width="2.4" stroke-linecap="round"/></svg>${pt(A,2,'#8cc2ff',0)}${pt(A,6,'#8cc2ff',1)}${pt(A,-1,'#8cc2ff',2)}${pt(B2,4,'#f2a30f',1)}${pt(B2,-1,'#f2a30f',2)}</div>`},
+/* grafik 3: donat, segmen terisi berurutan */
+donut=(x,i)=>{const t=x[3].reduce((a,b)=>a+b[1],0);let o=0;return `<div class="dw"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="dtk" cx="60" cy="60" r="44"/>${x[3].map((b,k)=>{const l=b[1]/t*100,s=o;o+=l;return `<circle class="dsg" cx="60" cy="60" r="44" pathLength="100" style="--l:${(l-1.4).toFixed(2)};--o:${(-s).toFixed(2)};--k:${k};stroke:${DC[k%4]}"/>`}).join('')}</svg><div class="dc"><b data-c="${x[2][0][1]}">${x[2][0][1]}</b><small>${x[2][0][0]}</small></div></div>`},
+/* grafik 4: gauge setengah lingkaran */
+gauge=(x,i)=>{const v=x[2][0][1];return `<div class="gw"><div class="gi"><svg viewBox="0 0 120 68" aria-hidden="true"><path class="gtk" pathLength="100" d="M10 60A50 50 0 0 1 110 60"/><path class="gvl" pathLength="100" d="M10 60A50 50 0 0 1 110 60" style="--v:${v}"/><g class="gdt" style="--v:${v}"><circle cx="10" cy="60" r="5"/></g></svg><div class="gc"><p><b data-c="${v}">${v}</b><span>${x[2][0][2].trim()}</span></p><small>${x[2][0][0]}</small></div></div></div>`},
+CH=[tube,lines,donut,gauge],
+tp=(x,i)=>`<div class="ex-sl"><div class="exh"><h4>${x[0]}</h4><small>${x[1]}</small></div><div class="exk">${x[2].map((k,j)=>`<div class="kc" style="--c:${CL[j]}"><i class="ki"><svg viewBox="0 0 24 24"><use href="#${IC[j]}"/></svg></i><small>${k[0]}</small><p><b data-v="${k[1]}">${k[1]}</b><span>${k[2]}</span></p><em class="dl">${k[3]}</em><svg class="sp" viewBox="0 0 80 28" preserveAspectRatio="none" aria-hidden="true"><path d="${DD(PT(sr(i*3+j+1,8),80,28,3))}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"/></svg></div>`).join('')}</div><div class="exm"><div class="exc"><small>${x[4]}</small>${CH[i%4](x,i)}</div><ul class="exb">${x[3].map(b=>`<li><span>${b[0]}</span><i><u style="--w:${b[1]}%" data-p="${b[1]}"></u></i><em>${b[1]}%</em></li>`).join('')}</ul></div></div>`,r=$('#erpx');
+if(r){r.insertAdjacentHTML('beforeend',EX.map(tp).join('')+'<nav class="ex-rail" aria-label="MSB ERP System">'+RL.map(m=>`<button type="button" data-label="${m[1]}" aria-label="${m[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${m[0]}"/></svg></button>`).join('')+'</nav><div class="ex-dots">'+[0,...EX].map((_,i)=>`<button type="button" aria-label="Slide ${i+1}"></button>`).join('')+'</div>');
+const sl=$$('.ex-sl',r),dt=$$('.ex-dots button',r),rb=$$('.ex-rail button',r);let c=-1,tm,tt2,hov=0,vis=true;
+/* angka naik dari 0 ke nilai akhir */
+const cu=(el,to,d)=>{if(RM){el.textContent=to;return}const t0=performance.now();el._cu=1;(function f(t){const p=cl((t-t0)/d,0,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else el._cu=0})(t0)};
+const show=i=>{const n=(i+sl.length)%sl.length;if(n===c)return;c=n;
+ sl.forEach((e,j)=>e.classList.toggle('on',j===c));dt.forEach((d,j)=>d.classList.toggle('on',j===c));
+ rb.forEach((d,j)=>{d.classList.toggle('on',j===c);d.classList.remove('ex-tip')});rb[c]&&rb[c].classList.add('ex-tip');clearTimeout(tt2);tt2=setTimeout(()=>{rb[c]&&rb[c].classList.remove('ex-tip')},1800);
+ const ns=$$('[data-v],[data-c]',sl[c]);if(!RM)ns.forEach(b=>{b._cu=0;b.textContent='0'});
+ ns.forEach((b,k)=>setTimeout(()=>cu(b,+(b.dataset.c!==undefined?b.dataset.c:b.dataset.v),1250),RM?0:950+k*100))},
+loop=()=>{clearInterval(tm);if(!RM)tm=setInterval(()=>{if(vis&&!hov)show(c+1)},5600)};
+dt.forEach((d,i)=>d.onclick=()=>{show(i);loop()});rb.forEach((d,i)=>d.onclick=()=>{show(i);loop()});
+r.addEventListener('pointerenter',()=>{hov=1});r.addEventListener('pointerleave',()=>{hov=0});
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.15}).observe(r);
+show(0);loop();
+/* sorotan kaca mengikuti kursor + tabung menyala saat disorot */
+r.addEventListener('pointermove',e=>{const k=e.target.closest&&e.target.closest('.kc,.exc');if(!k)return;const b=k.getBoundingClientRect();k.style.setProperty('--ex-x',e.clientX-b.left+'px');k.style.setProperty('--ex-y',e.clientY-b.top+'px')},{passive:true});
+r.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('.xtb');if(!b||b.classList.contains('hi'))return;$$('.xtb.hi',b.parentNode).forEach(x=>x.classList.remove('hi'));b.classList.add('hi')});
 const tt=$('#ex-t'),clk=()=>{tt.textContent=new Date().toLocaleTimeString('id-ID',{hour12:false})};clk();setInterval(clk,1000);
-if(!RM)setInterval(()=>{$$('[data-v]',r).forEach(b=>{b.textContent=Math.max(0,+b.dataset.v+(Math.random()*3|0)-1)});$$('u[data-p]',r).forEach(u=>{const v=Math.min(100,+u.dataset.p+(Math.random()*5|0)-2);u.style.setProperty('--w',v+'%');u.parentNode.nextElementSibling.textContent=v+'%'})},2400)}}
+const hiNext=()=>{if(!vis)return;const w=$('.tw',sl[c]);if(!w||w.matches(':hover'))return;const bs=$$('.xtb',w);let k=bs.findIndex(b=>b.classList.contains('hi'));bs[k]&&bs[k].classList.remove('hi');k=(k+1+(Math.random()*3|0))%bs.length;bs[k].classList.add('hi')};
+if(!RM){setInterval(()=>{if(!vis)return;$$('[data-v]',r).forEach(b=>{if(!b._cu)b.textContent=Math.max(0,+b.dataset.v+(Math.random()*3|0)-1)});$$('u[data-p]',r).forEach(u=>{const v=Math.min(100,+u.dataset.p+(Math.random()*5|0)-2);u.style.setProperty('--w',v+'%');u.parentNode.nextElementSibling.textContent=v+'%'});$$('.xtb i',r).forEach(t=>{const h=Math.min(96,Math.max(28,parseFloat(t.style.getPropertyValue('--h'))+(Math.random()*9|0)-4));t.style.setProperty('--h',h+'%');t.firstChild.textContent=Math.round(6+(h-30)/66*18)})},2400);setInterval(hiNext,1500)}}}
 /* peta: animasi rute atau peta interaktif */
 {const g=$('#pm-tg'),m=$('#pmap');if(g&&m){const f=$('iframe',m),v=[$('.pm-svg',m),$('.pm-card',m),$('.pm-bg',m)];g.onclick=()=>{const o=f.hidden;if(o&&!f.src)f.src=f.dataset.src;f.hidden=!o;v.forEach(e=>e.style.display=o?'none':'');g.textContent=o?'Tampilkan animasi rute':'Tampilkan peta interaktif'}}}
 
