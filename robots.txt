@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://murindasentrabaja.github.io/Company-Profile/sitemap.xml
