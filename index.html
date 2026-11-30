@@ -1785,41 +1785,46 @@ html[lang="ja"] .sp-h .w{padding:.08em 0 .2em;margin:-.08em 0 -.2em}
 .gdt{transition:transform 1.5s var(--e) 1s}
 .exb u{transition:width 1.2s var(--e) .9s}
 
-/* ===== PERFORMA SELULER ===== */
+/* ===== PERFORMA SELULER: efek tetap ada, tetapi ringan (gradasi + transform, tanpa blur/backdrop-filter) ===== */
 .skip{position:absolute;left:12px;top:-64px;z-index:400;padding:.7rem 1.2rem;border-radius:99px;background:#12264f;color:#fff;font-weight:600;transition:top .2s}
 .skip:focus{top:12px}
+@keyframes sheenx{0%{transform:translateX(-130%)}55%,100%{transform:translateX(230%)}}
+@keyframes ld-rise-m{from{opacity:0;translate:0 20px}}
 @media (hover:none) and (pointer:coarse),(max-width:900px){
 *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-tap-highlight-color:transparent}
 a,button,summary,.svc{touch-action:manipulation}
-.glass,.btn,.tile,.up{background:rgba(255,255,255,.9)}
+.glass,.tile,.up{background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 14px 34px rgba(60,100,170,.17)}
+.btn{background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(255,255,255,.68))}
 .bar.glass{animation:none}
-.orb,.ld-glow,.latar,.hero-bg .grid{display:none}
+.orb{filter:none;opacity:.6}
+.o1{background:radial-gradient(closest-side,rgba(143,220,240,.95),transparent)}
+.o2{background:radial-gradient(closest-side,rgba(255,178,122,.95),transparent)}
+.o3{background:radial-gradient(closest-side,rgba(127,224,184,.9),transparent)}
+.ld-glow{filter:none}
+.ld-glow.a{background:radial-gradient(closest-side,rgba(63,120,224,.6),transparent)}
+.ld-glow.b{background:radial-gradient(closest-side,rgba(242,163,15,.3),transparent)}
+.ld-glow.c{background:radial-gradient(closest-side,rgba(15,157,138,.25),transparent)}
+.latar{display:none}
 body{background:#f6f8ff}
-.hero-bg{background:linear-gradient(160deg,#eaf1ff,#f7f8ff 55%,#fff1e8)}
-.cf,.cb,nav.main>a.cta,.rt-f,.rt-r,.ld-logo::before{animation:none!important}
-.tm .ph::before{display:none}
 .ph.fit.vis::after{inset:0;filter:none;opacity:.4}
+.tm .ph::before{display:none}
 .panel::after{display:none}
-.panel,.panel.tint,.panel.warm{background-image:none;box-shadow:0 -8px 24px rgba(60,100,170,.08)}
-.sp{box-shadow:none}
+.panel,.panel.tint,.panel.warm{box-shadow:0 -10px 30px rgba(60,100,170,.1)}
 .glass:not(.bar):hover{transform:none}
+.btn.main::after,.abv::after,.cf.ss::after{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);inset:0 auto 0 0;width:60%;animation:sheenx 5s ease-in-out infinite}
+.pr::after,.gt::after{display:none}
 }
 @media (max-width:900px){
 .stk .panel{position:relative}
-.hr,.hcol,.rv,.rv.l,.rv.r,.rv.z{filter:none!important;translate:none!important;scale:none!important;transform:none!important}
-.js:not(.rm) .hr,.js:not(.rm) .hcol{opacity:1}
-.js:not(.rm) .rv{opacity:0;transition:opacity .5s ease}
-.js:not(.rm) .rv.on{opacity:1}
-.js:not(.rm) .wipe{clip-path:none;transition:none}
-.js:not(.rm) .wipe .ph::before,.js:not(.rm) .wipe.ph::before{scale:1}
-.js:not(.rm) .sp-h .w>i{translate:none;rotate:none;transition:none}
-.js:not(.rm) h2.sp-h:not(.on)::after{width:76px}
-.scrub .wd{opacity:1!important;transition:none}
-.ld-in,.ld-logo,.ld-line,.ld-name,.ld-tag,.ld-prog,.ld-foot{animation:none!important;filter:none!important}
+.hr,.hcol,.rv{filter:none!important}
+.js:not(.rm) .rv.l{translate:-28px 0}
+.js:not(.rm) .rv.r{translate:28px 0}
+.js:not(.rm) .wipe{clip-path:none;opacity:0;scale:.95;transition:opacity .8s var(--e) var(--d,0s),scale 1s var(--e) var(--d,0s)}
+.js:not(.rm) .wipe.on{clip-path:none;opacity:1;scale:1}
+.js:not(.rm) .wipe .ph::before,.js:not(.rm) .wipe.ph::before,.js:not(.rm) .wipe.on .ph::before{scale:1}
+.ld-logo,.ld-name,.ld-tag,.ld-prog,.ld-foot{animation-name:ld-rise-m}
 .js.ready .ld-in{filter:none}
-.gt,.ind,.tm,.bc{transition:none}
 }
-
 /* ===== BROSUR v2: halaman putih bersih, baja biru tua + oranye ===== */
 #bk-pages{counter-reset:pg}
 html body .sheet{--yellow:#f2a30f;--yellow-d:#e8590c;--red:#e8590c;--blue-ink:#1f4a99;--soft:#47546f;counter-increment:pg}
@@ -2428,7 +2433,7 @@ function upd(){tk=0;const y=scrollY,vh=innerHeight,M=innerWidth<=900;
   $('#topbar').classList.toggle('sc',y>40);
   spb.style.transform=`scaleX(${cl(y/Math.max(1,H.scrollHeight-vh),0,1)})`;up.classList.toggle('on',y>vh);
   if(!M)hero.style.setProperty('--hp',cl(y/(vh*.9),0,1).toFixed(3));
-  if(scb&&!RM&&!M){const r=scb.getBoundingClientRect(),p=cl((vh*.85-r.top)/(vh*.5+r.height),0,1)*1.15;wds.forEach((w,i)=>{w.style.opacity=i/wds.length<p?1:.16})}
+  if(scb&&!RM){const r=scb.getBoundingClientRect(),p=cl((vh*.85-r.top)/(vh*.5+r.height),0,1)*1.15;{const c=Math.min(wds.length,Math.ceil(p*wds.length)),o=scb._c||0;if(c!==o){for(let i=Math.min(c,o);i<Math.max(c,o);i++)wds[i].style.opacity=i<c?1:.16;scb._c=c}}}
   if(stk&&!M){const v=panels.map((p,i)=>{const n=panels[i+1];return n?cl(1-n.getBoundingClientRect().top/vh,0,1).toFixed(3):'0'});panels.forEach((p,i)=>{if(p._cv!==v[i]){p._cv=v[i];p.style.setProperty('--cv',v[i])}})}else if(panels[0]._cv){panels.forEach(p=>{p._cv=0;p.style.setProperty('--cv',0)})}
   const r=pc.getBoundingClientRect(),pp=cl(-r.top/Math.max(1,r.height-vh),0,1),k=Math.min(steps.length-1,Math.floor(pp*steps.length));
   if(!M)$('.pr',pc).style.setProperty('--pp',pp.toFixed(3));
@@ -2601,7 +2606,7 @@ if(!RM){setInterval(()=>{if(!vis)return;$$('[data-v]',r).forEach(b=>{if(!b._cu)b
 
 /* pembuka: progres halus; setelah 100% tirai terangkat dan beranda tampil */
 const ready=()=>{if(H.classList.contains('ready'))return;H.classList.add('ready');$('#h1').classList.add('on');setTimeout(()=>{const i=$('.intro');i&&i.remove()},2700)};
-{const it=$('.intro'),t0=performance.now(),MIN=innerWidth<=900?800:1900,L=[[.34,'Menyiapkan halaman'],[.68,'Memuat foto dan fasilitas'],[.96,'Menyusun profil perusahaan'],[2,'Hampir selesai']];
+{const it=$('.intro'),t0=performance.now(),MIN=innerWidth<=900?1500:1900,L=[[.34,'Menyiapkan halaman'],[.68,'Memuat foto dan fasilitas'],[.96,'Menyusun profil perusahaan'],[2,'Hampir selesai']];
 let loaded=false,fired=false,cur=0,last=t0;
 const bar=it&&$('.ld-bar',it),num=it&&$('.ld-n',it),st=it&&$('.ld-st',it);
 const fire=()=>{if(fired)return;fired=true;setTimeout(ready,RM?0:450)};
@@ -2611,7 +2616,7 @@ const ez=1-Math.pow(1-cl(el/(MIN-200),0,1),3),tg=loaded&&el>=MIN?1:Math.min(.92,
 cur+=(tg-cur)*(1-Math.exp(-dt*(tg===1?12:5)));if(tg===1&&cur>.996)cur=1;
 bar.style.setProperty('--p',cur.toFixed(4));num.textContent=Math.round(cur*100);st.textContent=cur>=1?'Siap':L.find(x=>cur<x[0])[1];
 if(cur>=1){fire();return}requestAnimationFrame(f)})(t0);
-setTimeout(ready,innerWidth<=900?2600:5200)}
+setTimeout(ready,innerWidth<=900?4200:5200)}
 
 if(RM)$$('.route svg,.ex-hub svg').forEach(s=>s.pauseAnimations&&s.pauseAnimations());
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.ptab,.filt button,.pnb,nav.main>a.cta');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--rx',(e.clientX-r.left)+'px');b.style.setProperty('--ry',(e.clientY-r.top)+'px');b.classList.remove('rip');void b.offsetWidth;b.classList.add('rip');setTimeout(()=>b.classList.remove('rip'),650)},{passive:true});
