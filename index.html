@@ -1856,6 +1856,38 @@ html body .s-svc .c{border:0;border-top:4px solid #e8590c;background:#f4f7fc}
 html body .s-qe .seal{background:radial-gradient(circle at 30% 25%,#ffd88a,#f2a30f)}
 html body .s-fact .band{background:linear-gradient(120deg,#07122d,#0e2250 60%,#17387c)}
 html body .s-fact .band::after{background:linear-gradient(90deg,#e8590c,#f2a30f)}
+/* PERBAIKAN 1: tombol menu di HP tidak boleh menyusut atau keluar header */
+.burger{flex:none}
+@media(max-width:480px){
+  .bar{gap:.5rem;padding:.4rem .45rem .4rem .9rem}
+  .top .logo img,.top.sc .logo img{height:1.7rem}
+  .tools{gap:.25rem;margin-left:auto}
+  .tb{min-width:2.4rem;height:2.4rem;padding:0 .6rem}
+  .burger{margin-left:.15rem;width:2.7rem;height:2.7rem}
+}
+@media(max-width:380px){html[lang="ja"] #lg-f{display:none}}
+@media(max-width:350px){
+  .bar{padding-left:.7rem}
+  .top .logo img,.top.sc .logo img{height:1.4rem}
+  .tb{min-width:2.2rem;height:2.2rem;padding:0 .45rem}
+  .burger{width:2.5rem;height:2.5rem}
+}
+/* PERBAIKAN 2: judul vertikal kartu layanan terbaca di atas foto */
+.svc .tt{color:#fff}
+/* PERBAIKAN 3: tombol bahasa dan bagikan tidak keluar header di laptop */
+@media(min-width:1061px) and (max-width:1700px){
+  .bar{gap:.7rem}
+  nav.main>a,nav.main>.dd>a{padding:0 .55rem;font-size:.86rem}
+  nav.main>a.cta{padding:0 .95rem;margin-left:.2rem}
+  .tools{gap:.3rem;margin-left:0}
+  .tb{padding:0 .55rem;min-width:2.3rem}
+  .tb .t{display:none}
+}
+@media(min-width:1061px) and (max-width:1260px){
+  nav.main{display:none}
+  .burger{display:grid;margin-left:.4rem}
+  .tools{margin-left:auto}
+}
 </style></head>
 <body>
 <a class="skip" href="#isi">Lewati ke konten utama</a>
@@ -2464,7 +2496,7 @@ function glay(){const vs=figs.filter(g=>!g.hidden),c=gcols();
   if(miss&&vs.length>1){const l=vs[vs.length-1];l.classList.add('fill');l.style.setProperty('--sp',miss+1);l.style.aspectRatio=((miss+1)*1.6).toFixed(2)}}
 /* galeri: efek masuk bergantian saat foto memasuki layar */
 /* foto dimuat dulu, baru kartu muncul (tidak ada kotak abu-abu yang berganti foto) */
-const gurl=f=>{const p=$('.ph',f);p.classList.add('vis');const m=/url\(["']?(.*?)["']?\)/.exec(getComputedStyle(p,'::before').backgroundImage);return m&&m[1]};
+const gurl=f=>{const p=$('.ph',f);p.classList.add('vis');const m=/url\("(.*?)"\)/.exec(getComputedStyle(p,'::before').backgroundImage);return m&&m[1]};
 const gready=f=>new Promise(res=>{const u=gurl(f);if(!u)return res();let d=0;const ok=()=>{if(!d){d=1;res()}},im=new Image();im.onload=im.onerror=ok;im.src=u;setTimeout(ok,1600)});
 const gio=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach((e,k)=>{const g=e.target;gio.unobserve(g);gready(g).then(()=>{if(g.hidden)return;g.style.setProperty('--d',Math.min(k,9)*.08+'s');g.classList.add('in')})})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
 function gapply(reset){let n=0,rest=0;
