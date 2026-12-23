@@ -1947,7 +1947,27 @@ html body .s-fact .band::after{background:linear-gradient(90deg,#e8590c,#f2a30f)
 #alb.g .al-grid{display:block}#alb.g .al-cf,#alb.g .al-bot{display:none}
 @media(max-width:760px){.al-cf>button{width:82vw}.al-top h3{width:100%}#alb .b{padding:.35rem .8rem;font-size:.85rem}}
 .al-zoom{position:absolute;inset:0;z-index:200;width:100%;height:100%;object-fit:contain;background:#fff;cursor:zoom-out;animation:al-in .4s}.al-zoom[hidden]{display:none}
-</style></head>
+
+/* ===== KESAN PERTAMA SINEMATIK ===== */
+.js:not(.rm) .rv,.js:not(.rm) .hr,.js:not(.rm) .hcol{filter:none}
+.hero{background:#f8fbff}.hero .hero-bg,.hero .collage{display:none}
+.hx{position:absolute;inset:0;overflow:hidden;z-index:-1}
+.hx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:hx 30s linear calc(var(--n)*6s - 1.2s) infinite}
+@keyframes hx{0%{opacity:0;transform:scale(1.16)}4%,20%{opacity:1}24%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.hx::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#f8fbff 28%,#f8fbffe6 42%,#f8fbff55 58%,#f8fbff00 74%)}
+.hero .wrap.hw{grid-template-columns:minmax(0,780px);justify-content:start}
+.hero h1{font-size:clamp(2.8rem,5.6vw,6.4rem)}
+.hero h1 .w:nth-last-of-type(-n+2){color:#d97706}
+@media(max-width:900px){.hx{bottom:auto;height:56svh}.hx::after{background:linear-gradient(transparent 55%,#f8fbff)}.hero .hero-in{padding-top:52svh}}
+.mq{overflow:clip;padding:24px 0 56px}
+.mq>div{display:flex;gap:18px;width:max-content;margin-bottom:18px;animation:mq 55s linear infinite}
+.mq>div+div{animation-direction:reverse}@keyframes mq{to{transform:translateX(calc(-50% - 9px))}}
+.mq img{width:clamp(200px,23vw,330px);aspect-ratio:3/2;object-fit:cover;border-radius:22px;box-shadow:0 18px 34px -18px #1f3b7099;transition:scale .4s}
+.mq img:hover{scale:1.06}.mq:hover>div{animation-play-state:paused}
+.pg{position:fixed;left:0;top:0;z-index:240;width:100%;height:4px;background:linear-gradient(90deg,#2d6cdf,#f2a30f,#d64a0c);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.tilt{transition:transform .25s,box-shadow .25s!important}.tilt:hover{box-shadow:0 30px 55px -24px #1f3b7080}
+@media(prefers-reduced-motion:reduce){.hx img,.mq>div{animation:none}.hx img:first-child{opacity:1}}
+@keyframes gin{from{opacity:0;translate:0 56px;}}</style></head>
 <body>
 <a class="skip" href="#isi">Lewati ke konten utama</a>
 
@@ -2018,7 +2038,7 @@ html body .s-fact .band::after{background:linear-gradient(90deg,#e8590c,#f2a30f)
 
 <main id="isi">
 <!-- ================= HERO ================= -->
-<section class="hero" id="beranda" data-toc="Beranda">
+<section class="hero" id="beranda" data-toc="Beranda"><div class="hx" aria-hidden="true"><img src="img/MSB_Plant.webp" alt="" style="--n:0"><img src="img/Slideshow/Excavator Komatsu.webp" alt="" style="--n:1"><img src="img/Slideshow/Dumtruck.webp" alt="" style="--n:2"><img src="img/Slideshow/Bucket.webp" alt="" style="--n:3"><img src="img/Slideshow/Excavator Hyundai.webp" alt="" style="--n:4"></div>
   <div class="hero-bg" aria-hidden="true"><i class="grid"></i><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
   <div class="hero-in"><div class="wrap hw">
     <div class="hl">
@@ -2047,7 +2067,7 @@ html body .s-fact .band::after{background:linear-gradient(90deg,#e8590c,#f2a30f)
 <div class="stack" id="stack">
 
 <!-- ================= RINGKASAN ================= -->
-<section class="panel" id="ringkasan" data-toc="Ringkasan"><div class="wrap">
+<section class="panel" id="ringkasan" data-toc="Ringkasan"><div class="mq" aria-hidden="true"><div><img src="img/Finishing/finishing-01.webp" alt="" loading="lazy"><img src="img/Finishing/finishing-04.webp" alt="" loading="lazy"><img src="img/Finishing/finishing-07.webp" alt="" loading="lazy"><img src="img/Finishing/finishing-10.webp" alt="" loading="lazy"><img src="img/Product/Bucket Excavator/Bucket Excavator (1).webp" alt="" loading="lazy"><img src="img/Product/Built-Up/Builtup (1).webp" alt="" loading="lazy"><img src="img/Product/Counterweight/Counterweight (2).webp" alt="" loading="lazy"><img src="img/Product/Counterweight/Counterweight (5).webp" alt="" loading="lazy"><img src="img/Finishing/finishing-01.webp" alt="" loading="lazy"><img src="img/Finishing/finishing-04.webp" alt="" loading="lazy"><img src="img/Finishing/finishing-07.webp" alt="" loading="lazy"><img src="img/Finishing/finishing-10.webp" alt="" loading="lazy"><img src="img/Product/Bucket Excavator/Bucket Excavator (1).webp" alt="" loading="lazy"><img src="img/Product/Built-Up/Builtup (1).webp" alt="" loading="lazy"><img src="img/Product/Counterweight/Counterweight (2).webp" alt="" loading="lazy"><img src="img/Product/Counterweight/Counterweight (5).webp" alt="" loading="lazy"></div><div><img src="img/Proses Fabrikasi/Counterweight/Assembly/Assembly (1).webp" alt="" loading="lazy"><img src="img/Proses Fabrikasi/Counterweight/Delivery/Delivery (3).webp" alt="" loading="lazy"><img src="img/Proses Fabrikasi/Counterweight/Painting/Painting (2).webp" alt="" loading="lazy"><img src="img/Proses Fabrikasi/Counterweight/Painting/Painting.webp" alt="" loading="lazy"><img src="img/Inspection/MPI/MPI (1).webp" alt="" loading="lazy"><img src="img/Inspection/Painting Inpection/Painting (7).webp" alt="" loading="lazy"><img src="img/Inspection/UT/UT Inspection (13).webp" alt="" loading="lazy"><img src="img/Inspection/UT/UT Inspection (20).webp" alt="" loading="lazy"><img src="img/Proses Fabrikasi/Counterweight/Assembly/Assembly (1).webp" alt="" loading="lazy"><img src="img/Proses Fabrikasi/Counterweight/Delivery/Delivery (3).webp" alt="" loading="lazy"><img src="img/Proses Fabrikasi/Counterweight/Painting/Painting (2).webp" alt="" loading="lazy"><img src="img/Proses Fabrikasi/Counterweight/Painting/Painting.webp" alt="" loading="lazy"><img src="img/Inspection/MPI/MPI (1).webp" alt="" loading="lazy"><img src="img/Inspection/Painting Inpection/Painting (7).webp" alt="" loading="lazy"><img src="img/Inspection/UT/UT Inspection (13).webp" alt="" loading="lazy"><img src="img/Inspection/UT/UT Inspection (20).webp" alt="" loading="lazy"></div></div><div class="wrap">
   <p class="scrub" data-scrub>Dari plat baja menjadi komponen yang menggerakkan industri konstruksi, pertambangan, dan infrastruktur, dibuat presisi, teruji, dan tepat waktu.</p>
   <div class="stats">
     <div class="st rv" style="--d:0s"><b><small>ISO</small> <span data-count="9001">9001</span></b><h3>Manajemen mutu</h3><p>Dilaksanakan agar efektivitas dan efisiensi perusahaan terus meningkat.</p></div>
@@ -2890,5 +2910,11 @@ range.oninput=()=>go(+range.value);zoom.onclick=()=>zoom.hidden=true;
 cf.onpointerdown=e=>{x0=e.clientX;moved=0};cf.onpointerup=e=>{const x=e.clientX-x0;if(Math.abs(x)>40){moved=1;go(i+(x<0?1:-1))}};cf.addEventListener('click',e=>{if(moved){e.stopPropagation();moved=0}},true);
 d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!zoom.hidden){e.preventDefault();zoom.hidden=true}else if(!d.classList.contains('g')&&e.key.startsWith('Arrow')){e.preventDefault();go(i+(e.key==='ArrowLeft'?-1:1))}});
 d.addEventListener('close',()=>{stop();document.documentElement.style.overflow=''})})();
+</script>
+<div class="pg"></div>
+<script>
+(()=>{const bar=document.querySelector('.pg'),upd=()=>{const h=document.documentElement;bar.style.transform=`scaleX(${scrollY/Math.max(1,h.scrollHeight-innerHeight)})`};addEventListener('scroll',upd,{passive:true});upd();
+if(!matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)return;
+document.querySelectorAll('.why,.val,.tm,.ind,.tile').forEach(c=>{c.classList.add('tilt');c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*7}deg) rotateY(${x*7}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')})})();
 </script>
 </body></html>
