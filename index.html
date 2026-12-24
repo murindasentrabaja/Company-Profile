@@ -3175,8 +3175,8 @@ D.querySelectorAll('h2.sp-h:not(#h1)').forEach(h=>{const b=D.createElement('b');
 const pr=$('#proses');if(!pr)return;
 const M=[{n:'H-Beam built-up',c:['Pelat flange dan web disiapkan','Flange dan web dirakit','Sambungan dilas menjadi profil H'],l:['Flange atas','Web','Flange bawah']},
 {n:'Bucket excavator',c:['Komponen pelat disiapkan','Cangkang, dinding, lug, dan kuku dirakit','Sambungan cangkang dilas'],l:['Lug pin','Kuku bucket','Dinding samping']},
-{n:'Counterweight',c:['Bagian pemberat disiapkan','Bodi dan kelengkapan dirakit','Sambungan dilas dan dirapikan'],l:['Mata angkat','Ventilasi','Kaki dudukan']},
-{n:'Vessel dump truck',c:['Pelat bak disiapkan','Lantai, dinding, kanopi, dan rusuk dirakit','Sambungan bak dilas'],l:['Kanopi','Rusuk penguat','Ujung bak']}];
+{n:'Counterweight',c:['Pelat dipotong dan ditekuk','Panel depan dan belakang dirakit','Sambungan dilas dan dirapikan'],l:['Mata angkat','Lubang pengikat','Panel bersegi']},
+{n:'Vessel dump truck',c:['Pelat bak disiapkan','Lantai, dinding, kanopi, dan rusuk dirakit','Sambungan bak dilas'],l:['Kanopi','Rusuk samping','Ujung bak']}];
 const w=D.createElement('div');w.className='x3';w.innerHTML='<div class="x3p"><canvas></canvas><h2></h2><p class="x3c"></p><div class="x3t">'+M.map(m=>`<button type="button">${m.n}</button>`).join('')+'</div>'+'<div class="x3l"></div>'.repeat(3)+'</div>';pr.before(w);
 const bt=[...w.querySelectorAll('button')];bt.forEach((b,i)=>b.onclick=()=>scrollTo({top:scrollY+w.getBoundingClientRect().top+(i+.8)/4*(w.offsetHeight-innerHeight),behavior:'smooth'}));
 const boot=()=>{const T=window.THREE,cv=w.querySelector('canvas');let r;try{r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){w.remove();return}
@@ -3214,36 +3214,42 @@ const ls=shape(q=>{q.moveTo(-.65,0);q.lineTo(.65,0);q.lineTo(.3,.7);q.quadraticC
 add(cyl(.13,1.5),st,-.95,2.34,0,[0,4,0]);
 [-1.7,1.7].forEach(z=>weld([[-1.5,1.7,z],[-1.9,.3,z],[-1.65,-.8,z],[-.8,-1.3,z],[.1,-1.4,z],[2.25,-.95,z]]));
 
-const cw=obj(),tn=mk(0xd6a04a),d2=mk(0x262c38),rd=mk(0xc8371f);cw.g.scale.setScalar(1.05);
-const zr=v=>.2+1.4*Math.sqrt(Math.max(0,1-Math.pow(v/3.05,4)));
-const slab=(a,b,h)=>{const g=ext(shape(q=>{q.moveTo(a,-1);q.lineTo(b,-1);for(let k=0;k<=24;k++){const v=b+(a-b)*k/24;q.lineTo(v,zr(v))}}),h,.05);g.rotateX(Math.PI/2);return g};
-[[-3,-1.8],[-1.1,1.1],[1.8,3]].forEach(([a,b],k)=>add(slab(a,b,.4),tn,0,-1.28,0,[(k-1)*3,-.6,3]));
-add(slab(-3,3,1.55),tn,0,-.27,0,[-6,0,0]);add(slab(-2.95,2.95,.4),tn,0,.8,0,[0,4,0]);
-add(box(1.9,.8,.1),d2,0,-.1,1.62,[0,0,4]);[-.36,-.18,0,.18].forEach(y=>add(box(1.7,.07,.07),tn,0,y,1.7,[0,0,6]));
-[-1,1].forEach(k=>{add(box(.45,.2,.14),rd,k*2.1,.22,1.45,[k*3,0,3]).rotation.y=k*.33;add(cyl(.13,.12),d2,k*2.45,.28,1.3,[k*3,1,3]).rotation.y=k*.5;add(new T.TorusGeometry(.22,.07,10,28),d2,k*1.9,1.14,0,[0,3,0])});
-[-1.06,.55].forEach(y=>weld([-3,-2.7,-2,-1,0,1,2,2.7,3].map(v=>[v,y,zr(v)+.05])));
+const cw=obj(),yc=mk(0xeaa800),dh=mk(0x3a2c08),bm=mk(0xc99a4e);yc.side=T.DoubleSide;cw.g.scale.setScalar(1.05);
+const poly=fs=>{const v=[];fs.forEach(f=>{for(let i=1;i<f.length-1;i++)v.push(...f[0],...f[i],...f[i+1])});const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals();return g};
+const ol=[[-2.4,-1.6],[2.4,-1.6],[3.25,-.5],[3.1,1.8],[-3.1,1.8],[-3.25,-.5]],Fr=ol.map(q=>[...q,-.6]),Rm=ol.map(q=>[...q,.1]),B0=[-1.6,-.9,1],B1=[1.6,-.9,1],B3=[1.75,1.8,1],B4=[-1.75,1.8,1];
+[[[Fr,...Fr.map((q,i)=>[q,Rm[i],Rm[(i+1)%6],Fr[(i+1)%6]])],[0,0,-4]],[[[B0,B1,B3,B4]],[0,0,4]],[[[B1,Rm[2],Rm[3],B3],[B1,Rm[1],Rm[2]]],[4,0,1]],[[[B0,B4,Rm[4],Rm[5]],[B0,Rm[5],Rm[0]]],[-4,0,1]],[[[B0,Rm[0],Rm[1],B1]],[0,-2,3]],[[[Rm[4],B4,B3,Rm[3]]],[0,4,0]]].forEach(([f,o])=>add(poly(f),yc,0,0,0,o));
+[-1,1].forEach(k=>{[-.15,-.57].forEach(y=>{add(cyl(.14,.05),dh,k,y,1.02,[0,0,6]);add(new T.TorusGeometry(.18,.04,8,28),yc,k,y,1.04,[0,0,6])});
+add(cyl(.06,.05),dh,k*.62,-.36,1.02,[0,0,6]);add(box(.24,.24,.1),dh,k*.95,-.3,-.77,[0,0,-6]);add(box(.28,.45,.4),yc,k*.9,-1.55,-.75,[0,-2,-3]);
+add(new T.TorusGeometry(.2,.065,10,28),dh,k*1.9,1.98,-.2,[0,3,0]);add(box(.45,.22,2.8),bm,k*1.1,-1.87,.3,[0,-1.5,0])});
+add(box(2.5,1.2,.14),yc,0,-.55,-.66,[0,0,-6]);
+weld([B4,B0,B1,B3],0);weld([B0,Rm[0]],0);weld([B1,Rm[1]],0);weld([Rm[4],Rm[5],Rm[0],Rm[1],Rm[2],Rm[3]],0);
 
-const vs=obj(),yv=mk(0xf2b21a),yd=mk(0xd79a12);vs.g.scale.setScalar(1.05);vs.g.position.x=-.35;
-const vw=ext(shape(q=>{q.moveTo(2.2,1.35);q.lineTo(-3.1,.95);q.lineTo(-3.5,.35);q.lineTo(-1.2,-.85);q.lineTo(1.7,-.75)}),.12);
-add(ext(shape(q=>{q.moveTo(-3.5,.35);q.lineTo(-1.2,-.85);q.lineTo(1.7,-.75);q.lineTo(2.2,1.35);q.lineTo(2.06,1.35);q.lineTo(1.6,-.61);q.lineTo(-1.17,-.71);q.lineTo(-3.45,.49)}),3.1,.02),yv,0,0,0,[0,-.8,0]);
-add(box(2.15,.14,3.7),yv,3.2,1.55,0,[2,3,0],.19);add(box(.14,.32,3.7),yd,4.24,1.73,0,[4,1,0],.19);
-[-1,1].forEach(k=>{add(vw,yv,0,0,k*1.55,[0,0,k*3.5]);add(box(2.1,.3,.12),yd,3.2,1.49,k*1.8,[2,3,k*2],.19);add(box(.13,1.25,.13),yd,2.65,1.05,k*1.35,[3,0,k],-.75);add(box(5.4,.18,.26),yd,-.45,1.17,k*1.6,[0,3,k],.075);
-[-2.4,-1.6,-.8,0,.8,1.5].forEach(v=>{const hi=.95+(v+3.1)*.0755,lo=v<-1.2?.35-(v+3.5)*.522:-.85+(v+1.2)*.0345;add(box(.17,hi-lo,.14),yd,v,(hi+lo)/2,k*1.66,[v*.6,0,k*5])});
-weld([[-3.5,.35,k*1.63],[-1.2,-.85,k*1.63],[1.7,-.75,k*1.63],[2.2,1.35,k*1.63]],0)});
+const vs=obj(),yv=mk(0xf0b000),yd=mk(0xdd9d00);vs.g.position.x=-.4;
+const low=q=>{q.quadraticCurveTo(-3,-.2,-1.6,-.8);q.lineTo(1.2,-.9);q.quadraticCurveTo(1.75,-.9,1.95,-.35);q.lineTo(2.35,1.3)};
+const vsd=ext(shape(q=>{q.moveTo(-3.4,1.05);q.lineTo(-3.9,.5);low(q)}),.14,.02);
+add(ext(shape(q=>{q.moveTo(-3.9,.5);low(q);q.lineTo(2.2,1.3);q.lineTo(1.82,-.33);q.quadraticCurveTo(1.65,-.76,1.2,-.76);q.lineTo(-1.56,-.66);q.quadraticCurveTo(-2.95,-.08,-3.84,.6)}),3.4,.02),yv,0,0,0,[0,-2.5,0]);
+add(ext(shape(q=>{q.moveTo(2.2,1.3);q.quadraticCurveTo(2.75,2.1,3.5,2.2);q.lineTo(4.65,2.38);q.lineTo(4.65,2.25);q.lineTo(3.5,2.07);q.quadraticCurveTo(2.85,1.98,2.36,1.25)}),3.9,.02),yv,0,0,0,[0,3,0]);
+const varm=ext(shape(q=>{q.moveTo(1.9,1.25);q.quadraticCurveTo(2.6,2.3,3.5,2.36);q.lineTo(4.7,2.47);q.lineTo(4.7,2.2);q.lineTo(3.55,1.98);q.quadraticCurveTo(2.95,1.9,2.5,1.1)}),.24,.03);
+[[3.5,2],[4.05,2.08],[4.55,2.16]].forEach(([x,y])=>add(box(.14,.14,3.8),yd,x,y,0,[0,3,0]));
+[-1.3,-.65,0,.65,1.3].forEach(z=>add(box(.16,1.66,.14),yd,2.25,.46,z,[3,0,0],-.238));
+[-1,1].forEach(k=>{add(vsd,yv,0,0,k*1.7,[0,0,k*2.5]);add(varm,yv,0,0,k*1.95,[0,3,k*2.5]);
+add(box(5.8,.24,.36),yv,-.52,1.18,k*1.8,[0,2,k*2.5],.0435);add(box(.78,.22,.36),yv,-3.65,.79,k*1.8,[-2,1,k*2.5],.833);add(box(2.85,.18,.22),yd,-.2,-.84,k*1.8,[0,-2,k*2.5],-.036);
+[[-2.7,-.27],[-2,-.62],[-1.3,-.8],[-.6,-.82],[.1,-.84],[.8,-.86],[1.5,-.8]].forEach(([x,lo])=>{const hi=1.08+(x+3.4)*.0435;add(box(.17,hi-lo,.18),yd,x,(hi+lo)/2,k*1.84,[0,0,k*3.5])});
+weld([[-3.9,.5],[-2.7,-.27],[-1.6,-.8],[1.2,-.9],[1.75,-.75],[1.95,-.35],[2.35,1.3]].map(([x,y])=>[x,y,k*1.79]),0)});
 
 const objs=[hb,bk,cw,vs],N=4500,RS=[-.7,-1.25,-.55,-.95];
 const sample=o=>{const tr=[];let sum=0;o.g.updateMatrix();o.parts.forEach(({m})=>{m.updateMatrix();const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry,p=g.attributes.position;for(let i=0;i<p.count;i+=3){const v=[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(p,i+k).applyMatrix4(m.matrix).applyMatrix4(o.g.matrix));sum+=new T.Triangle(...v).getArea();tr.push({v,sum})}});
 const out=new Float32Array(N*3);for(let i=0;i<N;i++){const x=Math.random()*sum;let a=0,z=tr.length-1;while(a<z){const h=a+z>>1;tr[h].sum<x?a=h+1:z=h}const[A,B,E]=tr[a].v;let u=Math.random(),v=Math.random();if(u+v>1){u=1-u;v=1-v}A.clone().addScaledVector(B.clone().sub(A),u).addScaledVector(E.clone().sub(A),v).toArray(out,i*3)}return out};
 const Z=[new Float32Array(N*3).map((_,i)=>R(i%3?5:8)),...objs.map(sample)];
 const pg=new T.BufferGeometry;pg.setAttribute('position',new T.BufferAttribute(new Float32Array(N*3),3));const pt=new T.Points(pg,new T.PointsMaterial({size:.05,color:0x2c3d63,transparent:true}));pt.frustumCulled=false;G.add(pt);
-const an=[[[2.6,1.65,1.2],[.2,.2,.14],[-2.6,-1.6,1.2]],[[-.95,2.75,.6],[3.6,-.85,1.5],[0,.7,1.9]],[[2,1.45,0],[0,0,1.8],[2.5,-1.35,1.3]],[[3.4,1.8,1.9],[.5,.1,1.8],[-3.9,.35,1.6]]];
+const an=[[[2.6,1.65,1.2],[.2,.2,.14],[-2.6,-1.6,1.2]],[[-.95,2.75,.6],[3.6,-.85,1.5],[0,.7,1.9]],[[2,2.15,-.2],[1.05,-.16,1.1],[-2.6,.8,.6]],[[3.8,2.45,1.9],[-.3,.2,1.95],[-4.25,.55,1.8]]];
 const lb=[...w.querySelectorAll('.x3l')],h2=w.querySelector('h2'),cap=w.querySelector('.x3c'),V=new T.Vector3;let W,H,on=false,px=0,cur=0,key='';
 const size=()=>{W=cv.clientWidth;H=cv.clientHeight;r.setSize(W,H,false);C.aspect=W/H;C.position.set(0,3.4,C.aspect<1.3?23/Math.max(C.aspect,.45):18);C.lookAt(0,.1,0);C.updateProjectionMatrix()};size();addEventListener('resize',size);addEventListener('pointermove',e=>px=e.clientX/innerWidth-.5);
 new IntersectionObserver(e=>on=e[0].isIntersecting).observe(w);
 (function f(t=0){requestAnimationFrame(f);if(!on)return;const b=w.getBoundingClientRect();cur+=(cl(-b.top/(b.height-H))-cur)*.09;
 const x=Math.min(3.999,cur*4),i=x|0,u=x-i,mo=sm(u/.3),A=Z[i],B=Z[i+1],P=pg.attributes.position.array,sw=Math.sin(mo*Math.PI)*.8,out=i<3?sm((u-.9)/.1):0;
 for(let k=0;k<N*3;k++)P[k]=A[k]+(B[k]-A[k])*mo+Math.sin(t/400+k)*sw;pg.attributes.position.needsUpdate=true;pt.material.opacity=1-sm((u-.36)/.14)+out;
-objs.forEach((o,k)=>{const al=k===i?sm((u-.28)/.2)*(1-out):0;o.g.visible=al>.01;if(!o.g.visible)return;const e=sm((u-.28)/.32),wd=cl((u-.6)/.22);o.mats.forEach(m=>m.opacity=al);o.line.opacity=al*.4;o.parts.forEach(q=>q.m.position.copy(q.off).multiplyScalar(1-e).add(q.h));o.welds.forEach(m=>{m.visible=wd>0;m.geometry.setDrawRange(0,(80*wd|0)*36)})});
+objs.forEach((o,k)=>{const al=k===i?sm((u-.28)/.2)*(1-out):0;o.g.visible=al>.01;if(!o.g.visible)return;const e=sm((u-.28)/.32),wd=cl((u-.55)/.18);o.mats.forEach(m=>m.opacity=al);o.line.opacity=al*.4;o.parts.forEach(q=>q.m.position.copy(q.off).multiplyScalar(1-e).add(q.h));o.welds.forEach(m=>{m.visible=wd>0&&u<.78;m.geometry.setDrawRange(0,(80*wd|0)*36)})});
 G.rotation.y=(u<.3&&i?RS[i-1]+.7+(RS[i]-RS[i-1]-.7)*sm(u/.3):RS[i]+.7*sm((u-.3)/.7))+px*.35;r.render(S,C);
 lb.forEach((d,k)=>{V.set(...an[i][k]).applyMatrix4(G.matrixWorld).project(C);d.style.translate=`${Math.min(W-180,(V.x+1)/2*W)}px ${(1-V.y)/2*H-12}px`;d.style.opacity=u>.62&&(u<.9||i===3)?1:0});
 const st=u<.3?0:u<.6?1:2,id=i+'-'+st;if(id!==key){key=id;h2.textContent=M[i].n;cap.textContent=M[i].c[st];lb.forEach((d,k)=>d.textContent=M[i].l[k]);bt.forEach((q,k)=>q.setAttribute('aria-pressed',k===i))}})()};
