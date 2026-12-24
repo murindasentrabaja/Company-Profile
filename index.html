@@ -2921,4 +2921,55 @@ d.addEventListener('close',()=>{stop();document.documentElement.style.overflow='
 if(!matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)return;
 document.querySelectorAll('.why,.val,.tm,.ind,.tile').forEach(c=>{c.classList.add('tilt');c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*7}deg) rotateY(${x*7}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')})})();
 </script>
+<!-- ===== Control Tower MSB (tampilan ilustrasi) ===== -->
+<style>
+.ctw{container-type:inline-size;min-width:0;aspect-ratio:auto!important;height:auto!important;padding:14px!important;border-radius:18px;background:radial-gradient(120% 90% at 50% 0,#173a7a,#071330 72%);color:#eaf2ff;font-size:12px;line-height:1.35;text-align:left}
+.ctw *{box-sizing:border-box;margin:0;padding:0}
+.ct-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.ct-h b{font-size:17px}
+.ct-live{border:1px solid #fff3;border-radius:99px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.ct-live::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ee6a0;margin-right:6px;animation:ctp 1.2s infinite}
+.ct-k,.ct-f,.ct-b{display:grid;gap:8px;margin-top:9px}
+.ct-k{grid-template-columns:repeat(4,1fr)}.ct-f{grid-template-columns:repeat(6,1fr);gap:6px}.ct-b{grid-template-columns:1fr 1.3fr}
+.ct-c{min-width:0;background:#ffffff0f;border:1px solid #ffffff1f;border-radius:12px;padding:8px 10px;transition:.5s}
+.ct-k b{display:block;font-size:24px;color:var(--c);font-variant-numeric:tabular-nums}
+.ct-f .ct-c{text-align:center;padding:7px 2px}.ct-f b{display:block;font-size:18px}
+.ct-f .on{border-color:#5cd6ff;background:#5cd6ff2b;box-shadow:0 0 16px #5cd6ff66}
+.ct-line{height:3px;margin-top:6px;border-radius:9px;background:linear-gradient(90deg,#fff2 30%,#5cd6ff,#fff2 70%) 0/200px;animation:ctm 1.4s linear infinite}
+.ct-b svg{width:100%;height:120px;display:block;margin-top:6px}
+.ct-l{list-style:none;height:140px;overflow:hidden;margin-top:4px}
+.ct-l li{display:grid;grid-template-columns:52px 56px 1fr;gap:6px;padding:5px 0;border-bottom:1px solid #ffffff14;animation:cti .5s}
+.ct-l time{color:#9db4e0}.ct-l em{font-style:normal;font-weight:700}
+.ct-n{margin-top:8px;color:#9db4e0;font-size:10.5px;text-align:right}
+@keyframes ctp{50%{opacity:.25}}@keyframes ctm{to{background-position:200px}}@keyframes cti{from{opacity:0;transform:translateY(-10px)}}
+@container (max-width:600px){.ct-k{grid-template-columns:1fr 1fr}.ct-f{grid-template-columns:repeat(3,1fr)}.ct-b{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ctw *{animation:none!important}}
+</style>
+<script>
+(()=>{const old=document.getElementById('erpx');if(!old)return;
+const K=[['Output hari ini',128,' unit','#5cd6ff'],['Utilisasi mesin',87,'%','#ffb938'],['Tepat waktu',96,'%','#3ee6a0'],['Lolos inspeksi',98,'%','#b99cff']],
+S=[['Material',24],['Cutting',18],['Forming',15],['Welding',21],['Painting',12],['Kirim',9]],
+E=[['Produksi','Counterweight selesai Welding, lanjut Painting','#5cd6ff'],['QC','Uji UT sambungan las dinyatakan lolos','#3ee6a0'],['Approval','Order Maintenance disetujui Manager','#b99cff'],['Gudang','Plat baja keluar ke area Cutting','#ffb938'],['Delivery','Surat jalan terbit, truk siap berangkat','#5cd6ff'],['Mesin','CNC Cutting berjalan normal','#3ee6a0'],['PO','PO baru masuk, jadwal diperbarui','#ffb938'],['K3','Checklist alat harian terverifikasi','#b99cff']];
+const d=document.createElement('div');d.className='scr ctw';d.setAttribute('role','region');d.setAttribute('aria-label','Ilustrasi monitoring realtime MSB ERP System');
+d.innerHTML=`<div class="ct-h"><div><b>MSB Control Tower</b><div>Produksi, mutu, gudang, dan pengiriman dalam satu sistem</div></div><span class="ct-live">LIVE <time></time></span></div>
+<div class="ct-k">${K.map(k=>`<div class="ct-c" style="--c:${k[3]}">${k[0]}<b>${k[1]}${k[2]}</b></div>`).join('')}</div>
+<div class="ct-f">${S.map(s=>`<div class="ct-c">${s[0]}<b>${s[1]}</b></div>`).join('')}</div><div class="ct-line"></div>
+<div class="ct-b"><div class="ct-c">Laju produksi<svg viewBox="0 0 300 100" preserveAspectRatio="none"><path fill="#5cd6ff30"/><path fill="none" stroke="#5cd6ff" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div><div class="ct-c">Aktivitas realtime<ul class="ct-l"></ul></div></div>
+<div class="ct-n">Tampilan ilustrasi, angka merupakan data contoh</div>`;
+old.replaceWith(d);
+const q=s=>d.querySelectorAll(s),kb=q('.ct-k b'),st=q('.ct-f .ct-c'),pa=q('path'),ul=d.querySelector('ul'),tm=d.querySelector('time');
+const now=b=>new Date(Date.now()-b).toLocaleTimeString('id-ID',{hour12:false});
+const pts=Array.from({length:30},(_,i)=>55+18*Math.sin(i/3)+Math.random()*12);
+let n=0,vis=false,out=128;
+const chart=()=>{const l='M'+pts.map((v,i)=>`${(i*300/29).toFixed(1)} ${(100-v).toFixed(1)}`).join('L');pa[0].setAttribute('d',l+'L300 100L0 100Z');pa[1].setAttribute('d',l)};
+const feed=b=>{const e=E[n++%E.length],li=document.createElement('li');li.innerHTML=`<time>${now(b)}</time><em style="color:${e[2]}">${e[0]}</em><span>${e[1]}</span>`;ul.prepend(li);if(ul.children.length>5)ul.lastChild.remove()};
+[40,31,22,13,4].forEach(s=>feed(s*1000));chart();tm.textContent=now(0);
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(d);
+setInterval(()=>{if(vis)tm.textContent=now(0)},1000);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!vis||document.hidden)return;
+feed(0);st.forEach((s,i)=>s.classList.toggle('on',i===n%6));
+if(n%3===0)kb[0].textContent=++out+' unit';
+[1,2,3].forEach(i=>kb[i].textContent=K[i][1]+Math.round(Math.random()*2-1)+'%');
+pts.shift();pts.push(Math.max(35,Math.min(92,pts[28]+Math.random()*24-12)));chart()},2200);
+})();
+</script>
 </body></html>
