@@ -3422,4 +3422,86 @@ r.render(S,C)})()};
 const lz=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;lz.disconnect();const j=D.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';j.onload=boot;j.onerror=()=>w.remove();D.body.appendChild(j)},{rootMargin:'800px'});lz.observe(w)})();
 </script>
 <style>#h1::after{display:none!important}</style>
+
+<!-- ===== MSB MOTION & BENTO ===== -->
+<style>
+:root{--msb-spring:cubic-bezier(.34,1.56,.64,1)}
+@supports (animation-timing-function:linear(0,1)){:root{--msb-spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1)}}
+/* Bento: menu HP */
+body.menu-open .mnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:.6rem}
+html body .mnav a{display:flex;align-items:flex-end;min-height:5rem;margin:0;padding:.9rem;border:1px solid #ffffff26!important;border-radius:20px;background:rgba(255,255,255,.09);font:700 1rem/1.25 var(--display)}
+html body .mnav a[href="#tentang"]{grid-column:span 2;font-size:1.5rem;background:linear-gradient(120deg,#3b6fd0,#1b3570)}
+html body .mnav a[href="#layanan"]{grid-row:span 2;font-size:1.7rem;background:linear-gradient(160deg,#3b6fd0,#14275a)}
+html body .mnav a[href="#kontak"]{grid-column:span 2;background:linear-gradient(120deg,#b24a06,#e07a1c)}
+@media(min-width:600px){body.menu-open .mnav{grid-template-columns:repeat(4,minmax(0,1fr))}html body .mnav a[href="#layanan"]{grid-column:span 2}}
+/* Bento: dropdown desktop */
+.dd:hover .menu,.dd:focus-within .menu{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;width:29rem}
+html body .dd .menu a{display:flex;align-items:flex-end;min-height:4.4rem;border-radius:14px;background:rgba(255,255,255,.09);line-height:1.3;white-space:normal;animation:msbPop .55s var(--msb-spring) backwards}
+html body .dd .menu a:first-child,html body .dd .menu a:last-child:nth-child(even){grid-column:span 2}
+html body .dd .menu a:first-child{background:linear-gradient(120deg,#3b6fd0,#1b3570);font-weight:700}
+html body .dd .menu a:hover{filter:brightness(1.35)}
+.menu a:nth-child(2){animation-delay:40ms!important}.menu a:nth-child(3){animation-delay:80ms!important}.menu a:nth-child(4){animation-delay:120ms!important}.menu a:nth-child(5){animation-delay:160ms!important}.menu a:nth-child(6){animation-delay:200ms!important}
+@keyframes msbPop{from{opacity:0;scale:.82}}
+[data-rv]{opacity:0!important}
+@media print{[data-rv]{opacity:1!important}}
+@media(prefers-reduced-motion:no-preference){html body :is(button,.btn):not(dialog *){transition-timing-function:var(--msb-spring)!important;transition-duration:.6s!important}}
+</style>
+<script>
+(()=>{
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+const SP=CSS.supports('animation-timing-function','linear(0, 1)')?getComputedStyle(document.documentElement).getPropertyValue('--msb-spring').trim():'cubic-bezier(.34,1.56,.64,1)';
+/* Animasi scroll: berulang setiap elemen masuk lagi dari bawah */
+let k=0;
+const show=new IntersectionObserver(es=>{k=0;es.forEach(e=>{const t=e.target;if(!e.isIntersecting||!t.hasAttribute('data-rv'))return;t.removeAttribute('data-rv');
+ t.animate([{opacity:0,translate:'0 48px',scale:'.92'},{opacity:1,translate:'0 0',scale:'1'}],{duration:900,delay:Math.min(k++,6)*70,easing:SP,fill:'backwards'});});},{threshold:.05});
+const hide=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&e.boundingClientRect.top>=0)e.target.setAttribute('data-rv','');}),{rootMargin:'80px'});
+document.querySelectorAll('main .panel:not(#beranda):not(#proses) :is(h2,.why,.val,.tm,.ind,.up,.glass,details),footer .wrap>*').forEach(t=>{t.setAttribute('data-rv','');show.observe(t);hide.observe(t);});
+/* Tombol: spring saat ditekan dan dilepas */
+const SEL='button,.btn,.mnav a,.menu a,nav.main a';
+let el,a;
+const bounce=t=>t.animate([{scale:'.9'},{scale:'1'}],{duration:750,easing:SP});
+addEventListener('pointerdown',e=>{el=e.target.closest&&e.target.closest(SEL);if(el&&!el.disabled)a=el.animate({scale:'.9'},{duration:110,easing:'ease-out',fill:'forwards'});},true);
+['pointerup','pointercancel','dragend'].forEach(n=>addEventListener(n,()=>{if(!a)return;bounce(el);a.cancel();a=null;},true));
+addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest(SEL);if(t&&!e.repeat&&(e.key==='Enter'||e.key===' '))bounce(t);},true);
+})();
+</script>
+
+<!-- ===== MSB IKON MENU ===== -->
+<style>
+html body .mnav a,html body .dd .menu a{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.6rem}
+html body .mnav a{min-height:6.8rem}
+html body .mnav a.sub{padding:.9rem;font:700 1rem/1.25 var(--display)}
+.mnav a::before,.dd .menu a::before{content:"";flex:none;width:2.6rem;height:2.6rem;margin-bottom:auto;border-radius:14px;background:rgba(95,150,255,.28) var(--ic) center/1.45rem no-repeat}
+.dd .menu a::before{width:2rem;height:2rem;border-radius:10px;background-size:1.15rem}
+.mnav a[href="#tentang"],.menu a[href="#tentang"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2021V4h10v17M14%209h6v12M2%2021h20M7%208h4M7%2012h4M7%2016h4%27/%3E%3C/svg%3E")}
+.mnav a[href="#visi"],.menu a[href="#visi"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203a9%209%200%201%200%209%209M12%207a5%205%200%201%200%205%205M12%2012l8-8M16%204h4v4%27/%3E%3C/svg%3E")}
+.mnav a[href="#tim"],.menu a[href="#tim"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%204a3.5%203.5%200%201%200%200%207%203.5%203.5%200%200%200%200-7M2%2020c0-4%203-6%207-6s7%202%207%206M16%204a3.5%203.5%200%200%201%200%207M18%2014c2.5%201%204%203%204%206%27/%3E%3C/svg%3E")}
+.mnav a[href="#layanan"],.menu a[href="#layanan"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14.5%206.5a4.5%204.5%200%200%200-6%205.5L3%2017.5%206.5%2021l5.5-5.5a4.5%204.5%200%200%200%205.5-6L14%2013l-3-3z%27/%3E%3C/svg%3E")}
+.mnav a[href="#svc-fabrikasi"],.menu a[href="#svc-fabrikasi"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2017h11a2%202%200%200%201%200%204H3a2%202%200%200%201%200-4M5%2017v-6h5l2%206M9%2011l6-7%205%205M20%209l1%205-5%201z%27/%3E%3C/svg%3E")}
+.mnav a[href="#svc-struktur"],.menu a[href="#svc-struktur"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%208h18M3%2018h18M3%208v10M21%208v10M3%2018l4.5-10L12%2018l4.5-10L21%2018%27/%3E%3C/svg%3E")}
+.mnav a[href="#svc-permesinan"],.menu a[href="#svc-permesinan"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%209a3%203%200%201%200%200%206%203%203%200%200%200%200-6M12%205a7%207%200%201%200%200%2014%207%207%200%200%200%200-14M12%202v3M12%2019v3M2%2012h3M19%2012h3M5%205l2%202M17%2017l2%202M5%2019l2-2M17%207l2-2%27/%3E%3C/svg%3E")}
+.mnav a[href="#svc-erp"],.menu a[href="#svc-erp"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%204h18v12H3zM8%2020h8M12%2016v4M7%2012v-2M12%2012V8M17%2012V7%27/%3E%3C/svg%3E")}
+.mnav a[href="#svc-qc"],.menu a[href="#svc-qc"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M11%204a7%207%200%201%200%200%2014%207%207%200%200%200%200-14M16%2016l5%205M8%2011l2%202%204-4%27/%3E%3C/svg%3E")}
+.mnav a[href="#produk"],.menu a[href="#produk"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l8%204.5v9L12%2021l-8-4.5v-9zM4%207.5l8%204.5%208-4.5M12%2012v9%27/%3E%3C/svg%3E")}
+.mnav a[href="#proses"],.menu a[href="#proses"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2012a9%209%200%200%201%2015-6.7L21%208M21%203v5h-5M21%2012a9%209%200%200%201-15%206.7L3%2016M3%2021v-5h5%27/%3E%3C/svg%3E")}
+.mnav a[href="#fasilitas"],.menu a[href="#fasilitas"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2021V10l6%204v-4l6%204V4h4l2%2017zM7%2018h2M12%2018h2%27/%3E%3C/svg%3E")}
+.mnav a[href="#mutu"],.menu a[href="#mutu"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203a6%206%200%201%200%200%2012%206%206%200%200%200%200-12M8.5%2014L7%2022l5-3%205%203-1.5-8M9.5%209l2%202%203-3.5%27/%3E%3C/svg%3E")}
+.mnav a[href="#klien"],.menu a[href="#klien"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%208h18v12H3zM8%208V5h8v3M3%2013h18%27/%3E%3C/svg%3E")}
+.mnav a[href="#kegiatan"],.menu a[href="#kegiatan"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%205h16v16H4zM4%2010h16M8%203v4M16%203v4M8%2015l2.5%202%205-4%27/%3E%3C/svg%3E")}
+.mnav a[href="#brosur"],.menu a[href="#brosur"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%203h9l4%204v14H6zM14%203v5h5M12%2011v6M9%2014.5l3%203%203-3%27/%3E%3C/svg%3E")}
+.mnav a[href="#faq"],.menu a[href="#faq"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203a9%209%200%201%200%200%2018%209%209%200%200%200%200-18M9.5%209a2.5%202.5%200%201%201%203.5%202.3c-.7.4-1%20.9-1%201.7M12%2017h.01%27/%3E%3C/svg%3E")}
+.mnav a[href="#karir"],.menu a[href="#karir"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M10%203a4%204%200%201%200%200%208%204%204%200%200%200%200-8M3%2021c0-4%203-7%207-7s7%203%207%207M19%207v6M16%2010h6%27/%3E%3C/svg%3E")}
+.mnav a[href="#kontak"],.menu a[href="#kontak"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%203h4l2%205-2.5%201.5a11%2011%200%200%200%206%206L16%2013l5%202v4a2%202%200%200%201-2%202C10%2021%203%2014%203%205a2%202%200%200%201%202-2%27/%3E%3C/svg%3E")}
+.mnav a[href="#svc-fabrikasi"]::before,.menu a[href="#svc-fabrikasi"]::before{background-color:rgba(255,145,50,.3)}
+.mnav a[href="#svc-struktur"]::before,.menu a[href="#svc-struktur"]::before{background-color:rgba(255,145,50,.3)}
+.mnav a[href="#svc-permesinan"]::before,.menu a[href="#svc-permesinan"]::before{background-color:rgba(255,145,50,.3)}
+.mnav a[href="#svc-erp"]::before,.menu a[href="#svc-erp"]::before{background-color:rgba(255,145,50,.3)}
+.mnav a[href="#svc-qc"]::before,.menu a[href="#svc-qc"]::before{background-color:rgba(255,145,50,.3)}
+.mnav a[href="#produk"]::before,.menu a[href="#produk"]::before{background-color:rgba(40,200,170,.28)}
+.mnav a[href="#proses"]::before,.menu a[href="#proses"]::before{background-color:rgba(40,200,170,.28)}
+.mnav a[href="#fasilitas"]::before,.menu a[href="#fasilitas"]::before{background-color:rgba(40,200,170,.28)}
+.mnav a[href="#mutu"]::before,.menu a[href="#mutu"]::before{background-color:rgba(40,200,170,.28)}
+html body .mnav a[href="#tentang"]{background:linear-gradient(180deg,rgba(59,111,208,.45),rgba(12,28,70,.88)),url("img/MSB_Plant.webp") center/cover,#1b3570}
+html body .mnav a[href="#layanan"]{background:linear-gradient(180deg,rgba(35,70,140,.45),rgba(12,28,70,.88)),url("img/Slideshow/Excavator%20Komatsu.webp") center/cover,#1b3570}
+</style>
 </body></html>
