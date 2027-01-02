@@ -2045,6 +2045,10 @@ html body .sheet .sx-f::before{display:none}
 .v-cmp img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .v-cmp h3{margin:0;padding:14px 18px;background:#10224a;color:#fff;font-size:1.25rem}
 .v-cmp dl{margin:0;padding:6px 18px 16px}.v-cmp dt{font-size:.8rem;color:#5b6a8a;margin-top:10px}.v-cmp dd{margin:2px 0 0;font-weight:600}
+.v-cmp{display:flex;flex-wrap:wrap;justify-content:center}.v-cmp article{flex:0 0 100%}
+@media(min-width:600px){.v-cmp article{flex-basis:calc(50% - 8px)}}
+@media(min-width:1100px){.v-cmp article{flex-basis:calc(33.333% - 11px)}}
+@media(max-width:900px){#acc{height:auto}}
 /* 2 Isometric Roadmap */
 .v-iso{list-style:none;width:min(720px,100% - 32px);margin:40px auto;padding:0}
 .v-iso li{display:flex;align-items:center;gap:28px;min-height:112px;position:relative}
@@ -3431,9 +3435,9 @@ C.aspect=a;if(wide)C.setViewOffset(W,H,-W*.14,-H*.02,W,H);else C.setViewOffset(W
 const d=Math.max(2*R/(.593*.84),2*R/(.593*a*(wide?.62:1.04)));C.position.set(0,d*.27,d);C.lookAt(0,0,0);C.updateProjectionMatrix();
 M.forEach(m=>m.P.uS.value=H*r.getPixelRatio()*.95)};
 size();new ResizeObserver(size).observe(cv);
-let on=false,cur=target(),last=0,at=-1,stg=-1;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(w);
+let intro=0,on=false,cur=target(),last=0,at=-1,stg=-1;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(w);
 (function f(now=0){requestAnimationFrame(f);const dt=Math.min(.1,(now-last)/1000);last=now;if(!on)return;
-cur+=(target()-cur)*Math.min(1,dt*7);const i=Math.min(LAST,Math.floor(cur)),t=cur-i,m=M[i],sec=now/1000;
+intro=Math.min(.66,intro+dt*.4);cur+=(Math.max(target(),intro)-cur)*Math.min(1,dt*7);const i=Math.min(LAST,Math.floor(cur)),t=cur-i,m=M[i],sec=now/1000;
 if(i!==at){at=i;M.forEach((x,j)=>x.mesh.visible=x.line.visible=x.pt.visible=j===i);
 [names,ghost].forEach(a=>a.forEach((e,j)=>e.classList.toggle('on',j===i)));btns.forEach((b,j)=>b.setAttribute('aria-current',j===i));
 num.textContent='0'+(i+1);stage.style.setProperty('--k1',TH[i][0]);stage.style.setProperty('--k2',TH[i][1])}
@@ -3535,8 +3539,8 @@ html body .mnav a[href="#layanan"]{background:linear-gradient(180deg,rgba(35,70,
 <script>
 (()=>{const q=s=>document.querySelector(s),P='img/Product/';
 q('#ringkasan .scrub')?.insertAdjacentHTML('beforebegin','<div class="v-big"><b>30+</b><span>tahun bermitra memproduksi komponen alat berat dan struktur baja</span></div>');
-const D=[['Counterweight','../Finishing/finishing-01.webp','Excavator','Penyeimbang bagian belakang unit'],['Bucket excavator','Bucket Excavator/Bucket Excavator (2).webp','Excavator','Menggali dan memuat material'],['Vessel dump truck','Vessel Dumtruck/Vessel Dumtruck.webp','Dump truck','Bak pengangkut muatan']];
-q('#acc')?.insertAdjacentHTML('beforebegin','<div class="v-cmp">'+D.map(d=>`<article><img src="${P+d[1]}" alt="${d[0]}" loading="lazy"><h3>${d[0]}</h3><dl><dt>Untuk unit</dt><dd>${d[2]}</dd><dt>Fungsi</dt><dd>${d[3]}</dd><dt>Pemeriksaan mutu</dt><dd>NDT, inspeksi las, tebal cat</dd></dl></article>`).join('')+'</div>');
+const D=[['Counterweight','../Finishing/finishing-01.webp','Excavator','Penyeimbang bagian belakang unit'],['Bucket excavator','Bucket Excavator/Bucket Excavator (2).webp','Excavator','Menggali dan memuat material'],['Vessel dump truck','Vessel Dumtruck/Vessel Dumtruck.webp','Dump truck','Bak pengangkut muatan'],['H-Beam built-up','Built-Up/Builtup (1).webp','Konstruksi dan infrastruktur','Balok dan kolom struktur','Untuk proyek'],['Profil kanal CNP','Profil Kanal/Profil Kanal (1).webp','Konstruksi dan infrastruktur','Gording dan rangka atap atau dinding','Untuk proyek','Proses','Roll forming']];
+q('#acc')?.insertAdjacentHTML('beforebegin','<div class="v-cmp">'+D.map(d=>`<article><img src="${P+d[1]}" alt="${d[0]}" loading="lazy"><h3>${d[0]}</h3><dl><dt>${d[4]||'Untuk unit'}</dt><dd>${d[2]}</dd><dt>Fungsi</dt><dd>${d[3]}</dd><dt>${d[5]||'Pemeriksaan mutu'}</dt><dd>${d[6]||'NDT, inspeksi las, tebal cat'}</dd></dl></article>`).join('')+'</div>');
 const src=q('#psteps'),o=document.createElement('ol');o.className='v-iso';q('#proc').after(o);
 const draw=()=>o.innerHTML=[...src.children].map((li,i)=>{const t=li.querySelector('h3,h4,b,strong');return `<li><i><em>${i+1}</em></i><strong>${t?t.textContent:li.textContent}</strong></li>`}).join('');
 draw();new MutationObserver(draw).observe(src,{childList:true,subtree:true,characterData:true});})();
